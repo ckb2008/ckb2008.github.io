@@ -3,7 +3,7 @@
     <title>芋艿酱的小窝</title>
     <link href="https://ckb2008.github.io/feed.xml" rel="self" />
     <link href="https://ckb2008.github.io" />
-    <updated>2026-11-24T01:30:48+08:00</updated>
+    <updated>2026-11-29T23:40:53+08:00</updated>
     <author>
         <name>ckbYuina</name>
     </author>
@@ -2334,8 +2334,31 @@ signed main() {
 }
 </code></pre>
 <h2 id="e">E</h2>
-<p><del>我会补的！</del></p><h2 id="f">F</h2>
-<p>挖坑待填</p>
+<p><del>我会补的！</del>
+给定 <code>n</code> 个商品的两种价格 <code>a[i]</code> 和 <code>b[i]</code>。其中 <code>a[i]</code> 为原价，以这个价格买了之后可以获得一张优惠券；<code>b[i]</code> 为优惠价，要用一张优惠券购买。求把 <code>n</code> 个商品买至少一遍的最小花费。</p><p>显然如果要用券的话，应该买 <code>a[i]</code> 最小的商品来获得优惠券。然后，一个直观的想法是：<code>b[i]</code> 越小就更应该用券购买。但是这其实是不对的，比如： <code>a[1] = 2</code> <code>b[1] = 1</code> <code>a[2] = 10100</code> <code>b[2] = 10000</code>，按照这个思路，应该用券去买 1 号，实际上用券去买 2 号是一个更优的选择。进一步，我们应该用券买 <code>a[i] - b[i]</code> 更大的商品，因为这样花费的钱更少。</p><p>结合一下，我们要先枚举优惠券张数 <code>k</code>，然后用原价减去前 <code>k</code> 个 <code>a[i] - b[i]</code> 大的商品的优惠价格，然后再补上买优惠券的额外花费。当 <code>k &lt;= n / 2</code> 时，额外花费为 0。</p><pre><code class="language-cpp">int n;
+ll a[N], b[N], id[N], p[N];
+
+void solve() {
+    read(n);
+    for (int i = 1; i &lt;= n; ++i) read(a[i], b[i]), id[i] = i;
+    
+    sort(id + 1, id + n + 1, [](int x, int y) {
+        return a[x] - b[x] &gt; a[y] - b[y];
+    });
+
+    for (int i = 1; i &lt;= n; ++i) p[i] = p[i - 1] + a[id[i]] - b[id[i]];
+
+    ll sa = 0, mi = inf;
+    for (int i = 1; i &lt;= n; ++i) sa += a[i], mi = min(mi, a[i]);
+    ll res = inf;
+    for (int i = 0; i &lt;= n; ++i) {
+        res = min(res, sa - p[i] + max(0, 2 * i - n) * mi);
+    }
+    print(res), putc(&#39;\n&#39;);
+}
+</code></pre>
+<h2 id="f">F</h2>
+<p>给定一个长度为 <code>n</code> 的序列。可以进行任意次下面的操作：选定一个 $1 \leq i \leq n$，对 $i$ 的所有因子 $j$，令 $A_j$ 增加 <code>1</code>。求让 <code>a[i]</code> 全相等的最小操作次数，或报告无解。</p><p>思考“i”的因数位置加和要如何转化。（已放弃思考）</p><p>正解是神秘莫比乌斯函数qwq（）不会捏~</p>
             ]]>
         </content>
     </entry>
