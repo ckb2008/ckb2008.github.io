@@ -3,7 +3,7 @@
     <title>芋艿酱的小窝</title>
     <link href="https://ckb2008.github.io/feed.xml" rel="self" />
     <link href="https://ckb2008.github.io" />
-    <updated>2026-11-29T23:40:53+08:00</updated>
+    <updated>2026-12-02T15:18:29+08:00</updated>
     <author>
         <name>ckbYuina</name>
     </author>
@@ -50,7 +50,6 @@ inline ll read() {
 template&lt;typename T&gt; inline void read(T&amp; x) { x = read(); }
 template&lt;typename T, typename... Args&gt; inline void read(T&amp; x, Args&amp;... args) { read(x), read(args...); }
 template&lt;typename T&gt; inline void print(T x) { if (x &lt; 0) x = -x, putc(&#39;-&#39;); if (x &gt;= 10) print(x / 10); putc(x % 10 + &#39;0&#39;); }
-template&lt;typename T, typename... Args&gt; inline void print(char c, T x, Args... args) { print(x), putc(c), print(args...); }
 
 
 
@@ -61,7 +60,6 @@ int main() {
     fwrite(obuf, p3 - obuf, 1, stdout);
     return 0;
 }
-=
 </code></pre>
 <h2 id="数学">数学</h2>
 <h3 id="高斯消元-1">高斯消元 1</h3>
