@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en-gb"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CF 1135 (Div. 2) A-C - 芋艿酱的小窝</title><meta name="description" content="A 给定 n，构造一个长度为 n 的排列（记第 i 项为 $p_i$），使得每一个 $i * p_i$ 是合数。&amp;hellip;"><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="stylesheet" href="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-black.css"><link rel="stylesheet" href="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-inline-color.css"><link rel="canonical" href="https://ckb2008.github.io/codeforces-round-1135-div-2/"><link rel="alternate" type="application/atom+xml" href="https://ckb2008.github.io/feed.xml" title="芋艿酱的小窝 - RSS"><link rel="alternate" type="application/json" href="https://ckb2008.github.io/feed.json" title="芋艿酱的小窝 - JSON"><link rel="shortcut icon" href="https://ckb2008.github.io/media/website/favicon.ico" type="image/x-icon"><link rel="stylesheet" href="https://ckb2008.github.io/assets/css/style.css?v&#x3D;3cb9f7c833041bf6cb1875fa5d982758"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://ckb2008.github.io/codeforces-round-1135-div-2/"},"headline":"CF 1135 (Div. 2) A-C","datePublished":"2026-11-16T23:04+08:00","dateModified":"2026-12-05T15:55+08:00","image":{"@type":"ImageObject","url":"https://ckb2008.github.io/media/posts/6/codeforces-logo.webp","height":130,"width":555},"description":"A 给定 n，构造一个长度为 n 的排列（记第 i 项为 $p_i$），使得每一个 $i * p_i$ 是合数。&hellip;","author":{"@type":"Person","name":"ckbYuina","url":"https://ckb2008.github.io/authors/ckbyuina/"},"publisher":{"@type":"Organization","name":"ckbYuina","logo":{"@type":"ImageObject","url":"https://ckb2008.github.io/media/website/avatar.png","height":174,"width":174}}}</script><noscript><style>img[loading] {
+                    opacity: 1;
+                }</style></noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"><script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script><script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script><script>document.addEventListener("DOMContentLoaded", function() {
+    if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "\\[", right: "\\]", display: true},
+                {left: "\\(", right: "\\)", display: false},
+                {left: "$", right: "$", display: false}
+            ],
+            throwOnError: false,
+            strict: "ignore",
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+    }
+});</script></head><body class="post-template"><div class="container"><div class="left-bar"><div class="left-bar__inner"><header class="header"><a class="logo" href="https://ckb2008.github.io/"><img src="https://ckb2008.github.io/media/website/avatar.png" alt="芋艿酱的小窝" width="174" height="174"></a><nav class="navbar"><button class="navbar__toggle" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><span class="navbar__toggle__box"><span class="navbar__toggle__inner">Menu</span></span></button><ul class="navbar__menu"><li><a href="https://ckb2008.github.io/tags/" target="_blank" rel="/tags/" aria-label="Tags"><span>Tags</span></a></li></ul></nav><a class="logo logo--atbottom" href="https://ckb2008.github.io/">芋艿酱的小窝</a></header></div></div><main class="main post"><article class="content"><figure class="content__featured-image content__featured-image--attop"><img src="https://ckb2008.github.io/media/posts/6/codeforces-logo.webp" srcset="https://ckb2008.github.io/media/posts/6/responsive/codeforces-logo-xs.webp 320w, https://ckb2008.github.io/media/posts/6/responsive/codeforces-logo-sm.webp 480w, https://ckb2008.github.io/media/posts/6/responsive/codeforces-logo-md.webp 768w, https://ckb2008.github.io/media/posts/6/responsive/codeforces-logo-xl.webp 1024w" sizes="(min-width: 1460px) 938px, (min-width: 1200px) calc(75.83vw - 154px), (min-width: 1120px) 938px, (min-width: 900px) calc(55vw + 333px), 100vw" loading="eager" height="130" width="555" alt="" aria-describedby="image-caption"></figure><div class="content__meta content__meta--attop"><div class="content__meta--attop__inner"><div class="content__maintag"><svg width="20" height="20" aria-hidden="true" focusable="false"><use xlink:href="https://ckb2008.github.io/assets/svg/svg-map.svg#tag"/></svg> Published in <a href="https://ckb2008.github.io/tags/codeforces/" class="metadata__maintag">Codeforces</a> <span class="reading-time" aria-label="2 min read">2 min read</span></div></div></div><div class="main__inner"><div class="content__meta"><div class="content__author"><div><a href="https://ckb2008.github.io/authors/ckbyuina/" class="content__author__name">ckbYuina</a><p>An ACMer from DHU</p></div></div><div class="content__date"><time datetime="2026-11-16T23:04">Nov 16, 2026</time></div></div><header class="content__header"><h1 class="content__title">CF 1135 (Div. 2) A-C</h1></header><div class="content__entry"><h2 id="a">A</h2><p>给定 n，构造一个长度为 n 的排列（记第 i 项为 $p_i$），使得每一个 $i * p_i$ 是合数。</p><p>试了一下，发现 $n \leq 3$ 是不可能构造出来的，输出 <code>-1</code></p><p>对于 $n \geq 4$ 来说，$i \geq 5$ 的部分令 $p_i = i$ 即可，考虑前四个怎么安排。容易发现 $(4, 2, 3, 1)$ 是满足要求的，特判然后输出即可。</p><h2 id="b">B</h2><p>记一个字符串 s 的多样性为：修改至多一次，把 s 中的一段连续段赋值为 0 或者 1 所能够得到的不同结果数。</p><p>现在给定一个长度为 n 的字符串 s，可以至多修改 k 次，求 s 能够达到的最大的多样性。</p><p>首先需要观察到，s 的多样性只和 s 中 0 和 1 的个数有关系。设 s 中有 x 个 1，则 0 有 n - x 个。当我们修改 $[l, r]$ 的时候，会发现 $[l, r]$里面影响多样性的数只有不等于 x 的数。这提示我们，如果当前选择的 x 为 1，那么所有等于 1 的位置都不用考虑，我们只需要考虑 0 即可。同理，x 为 0 的时候只要考虑 1 即可。</p><p>这时我们计算多样性：设 $r - l = k$，那么，答案就是 $\sum_{k = 0}^x x - k = \sum_{k = 0}^x k = \frac{x(x + 1)}{2}$。所以 s 的多样性的计算公式为：$\frac {x(x + 1)} 2 + \frac {(n - x)(n - x + 1)} 2 + 1$。注意，最后还要加上 1，因为可以不做任何修改，即原串。</p><p>那么题目让我们最大化多样性，我们只要看是让 0 多 k 个还是 1 多 k 个即可，答案取个最大值。</p><pre><code class="language-cpp">constexpr int N = 2e5 + 7;
+
+int n, k, a[N];
+char s[N];
+
+void solve() {
+    scanf(&quot;%lld %lld\n&quot;, &amp;n, &amp;k);
+    scanf(&quot;%s&quot;, s + 1);
+    
+    int c = 0;
+    for (int i = 1; i &lt;= n; ++i) c += (s[i] - &#39;0&#39;);
+
+    int k1 = max(0ll, c - k);
+    int k2 = max(0ll, n - c - k);
+    auto f = [](int x) { return x * (x + 1) / 2; };
+    int ans = 1 + max({f(k1) + f(n - k1), f(k2) + f(n - k2), f(c) + f(n - c)});
+    
+    print(ans), putc(&#39;\n&#39;);
+}
+</code></pre><h2 id="c">C</h2><p>给定一个长度为 n 的序列，每次可以选择唯一的最大值 x，将他赋为 $[1, x - 1]$ 中的任意数。求经过操作后能够得到的不同的序列数。</p><p>显然我们可以先把原序列由大到小排序。设当前枚举到的值为 v，位置为 i。如果 v 与 i + 1 位上面的值相等，那么不满足题目条件，退出枚举；否则，如果我们能够操作 v，那么在 v 之前一定有 i - 1 个数被操作为小于 v 的值的，所以答案累加 $(v - 1)^i$。</p><p>补充一个点：可以证明，所有被操作的数一定是降序序列的一个前缀。</p><pre><code class="language-cpp">constexpr int N = 2e5 + 7;
+constexpr int mod = 1e9 + 7;
+
+ll qpow(ll a, ll b) {
+    ll res = 1;
+    for (; b; b &gt;&gt;= 1) {
+        if (b &amp; 1) res = res * a % mod;
+        a = a * a % mod;
+    }
+    return res;
+}
+
+int n, a[N];
+
+void solve() {
+    read(n);
+    for (int i = 1; i &lt;= n; ++i) read(a[i]);
+
+    sort(a + 1, a + n + 1, [&amp;](int x, int y) { return x &gt; y; });
+
+    // ll ans = 1;
+    for (int i = 1; i &lt;= n; ++i) {
+        if (a[i] == a[i + 1] &amp;&amp; i &lt; n) break;
+        ans = (ans + qpow(a[i] - 1, i)) % mod;
+    }
+
+    print(ans), putc(&#39;\n&#39;);
+}
+</code></pre></div><footer class="content__footer"><div class="content__last-updated">This article was updated on <time datetime="2026-12-05T15:55">Dec 5, 2026</time></div><div class="content__share"></div></footer></div></article><div class="content__section post__related"><div class="main__inner"><h3 class="content__section__title">Related post</h3><div class="post__related__wrap"><article class="c-card"><div class="c-card__meta"><div class="c-card__author"><a href="https://ckb2008.github.io/authors/ckbyuina/">ckbYuina</a></div><time datetime="2026-11-01T02:03">Nov 1, 2026 </time><a href="https://ckb2008.github.io/tags/codeforces/" class="c-card-tag">Codeforces</a></div><a href="https://ckb2008.github.io/cf-1131-div3-a-e/" class="c-card__image"><img src="https://ckb2008.github.io/media/posts/5/codeforces-logo.webp" srcset="https://ckb2008.github.io/media/posts/5/responsive/codeforces-logo-xs.webp 320w, https://ckb2008.github.io/media/posts/5/responsive/codeforces-logo-sm.webp 480w" sizes="(min-width: 700px) 200px, (min-width: 480px) 160px, calc(100vw - 50px)" loading="lazy" height="130" width="555" alt=""></a><header class="c-card__header"><h2 class="c-card__title"><a href="https://ckb2008.github.io/cf-1131-div3-a-e/">CF 1131 (Div.3) A-E</a></h2><p>一句话总结：罚时吃到饱，个人感觉 B &gt; C，D &gt;&gt; E 给定两个字符串 $a$ 和 $b$，判断这两个字符串的差集是否是 six 直接统计每个字母出现次数即可。&hellip;</p></header></article></div></div></div><div class="content__section banner"><div class="main__inner"><link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css"><script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script><script src="https://cdn.jsdelivr.net/gh/ckb2008/ckb2008/gitalk-math.js?v=2.3.0"></script><div id="gitalk-container"></div><script>GitalkMath.init({
+  version: '0.16.9',                     // KaTeX 版本
+  cdn: 'https://cdn.jsdelivr.net/npm/katex@',  // 自定义 CDN 前缀
+  mhchem: false,                         // 是否加载 mhchem（\ce{} 化学式）
+  delimiters: [                          // 自定义分隔符
+    { left: '$$', right: '$$', display: true },
+    { left: '$',  right: '$',  display: true }
+  ],
+  katexOptions: { throwOnError: false, strict: 'ignore', macros: { '\\RR': '\\mathbb{R}' } },
+  selectors: ['.gt-comment-body', '.markdown-body', '.gt-header-preview']
+});
+GitalkMath.renderAll();   // 手动全量重扫（例如你自己动态插入了评论）
+    
+var gitalk = new Gitalk({
+    clientID: 'd927a9f993419d7b9658',
+    clientSecret: 'd02ea265a0180620ce2c10313744af84b38a238a',
+    repo: 'ckb2008.github.io',
+    owner: 'ckb2008',
+    admin:  ['ckb2008'],
+    id: location.pathname,      // Ensure uniqueness and len
+    distractionFreeMode: false  // Facebook-like distraction
+})
+gitalk.render('gitalk-container')</script></div></div></main><div class="right-bar"><div class="right-bar__inner"><div class="sidebar"><section class="box toc" id="toc-sidebar"><h3 class="box__title">文章目录</h3><nav class="toc__nav" id="toc-content"></nav></section><section class="box authors"><h3 class="box__title">Authors</h3><ul class="authors__cotainer"><li class="authors__item"><div><a href="https://ckb2008.github.io/authors/ckbyuina/" class="authors__title">ckbYuina</a> <span class="authors__meta">Post: 8</span></div></li></ul></section><section class="box tags"><h3 class="box__title">Recommended Topics</h3><ul class="tags__list"><li class="tags__item"><a href="https://ckb2008.github.io/tags/acm/" class="btn btn--gray">ACM <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/atcoder-beginer-contest/" class="btn btn--gray">Atcoder Beginer Contest <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/codeforces/" class="btn btn--gray">Codeforces <sup>(2)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/icpc/" class="btn btn--gray">ICPC <sup>(2)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/nowcoder-newbie-contest/" class="btn btn--gray">Nowcoder Newbie Contest <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/template-code/" class="btn btn--gray">Template Code <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/virtural-participation/" class="btn btn--gray">Virtural Participation <sup>(1)</sup></a></li></ul></section><div class="box copyright">Powered by Publii - Open-Source CMS for Static Websites</div></div></div></div></div><script defer="defer" src="https://ckb2008.github.io/assets/js/scripts.min.js?v&#x3D;b2d91bcadbf5db401b76eb5bb3092eb7"></script><script>var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }</script><script>(function() {
+      var container = document.getElementById('toc-content');
+      if (!container) return;
+      var entry = document.querySelector('.content__entry');
+      if (!entry) return;
+
+      var headings = entry.querySelectorAll('h2, h3, h4');
+      if (headings.length === 0) {
+         container.parentNode.style.display = 'none';
+         return;
+      }
+
+      headings.forEach(function(h, i) {
+         if (!h.id) h.id = 'toc-h' + i;
+         h.classList.add('toc-heading');
+      });
+
+      var rootList = document.createElement('ul');
+      rootList.className = 'toc__list toc__list--root';
+      var currentLevel = 2;
+      var currentParent = rootList;
+
+      headings.forEach(function(h) {
+         var level = parseInt(h.tagName.charAt(1), 10);
+         var li = document.createElement('li');
+         li.className = 'toc__item toc__item--' + level;
+         var a = document.createElement('a');
+         a.href = '#' + h.id;
+         a.className = 'toc__link';
+         a.textContent = h.textContent.trim();
+         li.appendChild(a);
+
+         if (level > currentLevel) {
+            var ul = document.createElement('ul');
+            ul.className = 'toc__list';
+            ul.style.display = 'none';
+            currentParent.lastChild.appendChild(ul);
+            currentParent = ul;
+         } else if (level < currentLevel) {
+            while (currentParent !== rootList && currentParent.parentNode.parentNode.className.indexOf('toc__item--' + level) === -1) {
+               currentParent = currentParent.parentNode.parentNode;
+            }
+         }
+
+         currentParent.appendChild(li);
+         currentLevel = level;
+      });
+
+      container.appendChild(rootList);
+
+      // Toggle nested lists
+      container.querySelectorAll('ul.toc__list ul').forEach(function(ul) {
+         var parentLink = ul.parentNode.querySelector(':scope > .toc__link');
+         if (parentLink) {
+            parentLink.classList.add('toc__link--toggle');
+            parentLink.addEventListener('click', function(e) {
+               e.preventDefault();
+               var isHidden = ul.style.display === 'none';
+               ul.style.display = isHidden ? '' : 'none';
+               parentLink.classList.toggle('toc__link--expanded', isHidden);
+            });
+         }
+      });
+
+      // Smooth scroll on click
+      container.querySelectorAll('a.toc__link').forEach(function(a) {
+         a.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = document.getElementById(a.getAttribute('href').slice(1));
+            if (target) {
+               target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+               history.replaceState(null, '', a.getAttribute('href'));
+            }
+         });
+      });
+   })();</script><canvas class="particles-canvas" id="particles-canvas" aria-hidden="true"></canvas><script>(function () {
+      'use strict';
+
+      var canvas = document.getElementById('particles-canvas');
+      if (!canvas || !canvas.getContext) return;
+
+      var ctx = canvas.getContext('2d');
+      var LINK_DISTANCE = 150;
+      var MOUSE_RADIUS = 200;
+      var ATTRACT = 0.075;
+      var SWIRL = 0.35;
+      var SEPARATION = 15;
+      var MAX_SPEED = 3.2;
+      var FRICTION = 0.992;
+
+      var particles = [];
+      var width = 0;
+      var height = 0;
+      var mouse = { x: 0, y: 0, active: false };
+      var lineColor = '106, 55, 246';
+      var linkAlpha = 0.28;
+      var dotAlpha = 0.5;
+      var rafId = null;
+      var resizeTimer = null;
+
+      function readTheme() {
+         var cs = window.getComputedStyle(document.documentElement);
+         var c = cs.getPropertyValue('--particle-line-color');
+         if (c) lineColor = c.trim();
+         var la = parseFloat(cs.getPropertyValue('--particle-line-opacity'));
+         if (!isNaN(la)) linkAlpha = la;
+         var da = parseFloat(cs.getPropertyValue('--particle-dot-opacity'));
+         if (!isNaN(da)) dotAlpha = da;
+      }
+
+      function particleCount() {
+         var n = Math.round((width * height) / 26000);
+         if (n < 26) n = 26;
+         if (n > 92) n = 92;
+         if (width < 768) n = Math.round(n * 0.45);
+         return n;
+      }
+
+      function build() {
+         var n = particleCount();
+         particles = [];
+         for (var i = 0; i < n; i++) {
+            particles.push({
+               x: Math.random() * width,
+               y: Math.random() * height,
+               vx: (Math.random() - 0.5) * 0.5,
+               vy: (Math.random() - 0.5) * 0.5,
+               r: 0.8 + Math.random() * 1.6
+            });
+         }
+      }
+
+      function resize() {
+         var dpr = window.devicePixelRatio || 1;
+         if (dpr > 2) dpr = 2;
+         width = window.innerWidth;
+         height = window.innerHeight;
+         canvas.width = Math.floor(width * dpr);
+         canvas.height = Math.floor(height * dpr);
+         canvas.style.width = width + 'px';
+         canvas.style.height = height + 'px';
+         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+         build();
+      }
+
+      function update() {
+         var i, j, p, b, dx, dy, d, k, pull, ux, uy, tx, ty, sp, speed, push, nx, ny;
+
+         for (i = 0; i < particles.length; i++) {
+            p = particles[i];
+            if (mouse.active) {
+               dx = mouse.x - p.x;
+               dy = mouse.y - p.y;
+               d = Math.sqrt(dx * dx + dy * dy);
+               if (d < MOUSE_RADIUS && d > 0.5) {
+                  k = 1 - d / MOUSE_RADIUS;
+                  // 越靠近光标吸力越强
+                  pull = k * k * ATTRACT;
+                  ux = dx / d;
+                  uy = dy / d;
+                  // 旋涡在远处明显，靠近光标时收敛成直线吸附
+                  tx = ux - uy * SWIRL * k;
+                  ty = uy + ux * SWIRL * k;
+                  // 目标速度随距离衰减：远处慢慢飘过来，近处快速被吸入
+                  speed = 0.6 + 2.6 * k;
+                  p.vx += (tx * speed - p.vx) * pull;
+                  p.vy += (ty * speed - p.vy) * pull;
+               }
+            }
+            p.vx *= FRICTION;
+            p.vy *= FRICTION;
+            sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            if (sp > MAX_SPEED) {
+               p.vx = p.vx / sp * MAX_SPEED;
+               p.vy = p.vy / sp * MAX_SPEED;
+            }
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < -30) {
+               p.x = width + 30;
+            } else if (p.x > width + 30) {
+               p.x = -30;
+            }
+            if (p.y < -30) {
+               p.y = height + 30;
+            } else if (p.y > height + 30) {
+               p.y = -30;
+            }
+         }
+
+         // 粒子之间轻微互斥，避免被光标吸成一坨
+         for (i = 0; i < particles.length; i++) {
+            p = particles[i];
+            for (j = i + 1; j < particles.length; j++) {
+               b = particles[j];
+               dx = b.x - p.x;
+               dy = b.y - p.y;
+               d = Math.sqrt(dx * dx + dy * dy);
+               if (d === 0 || d > SEPARATION) {
+                  continue;
+               }
+               push = (SEPARATION - d) / SEPARATION * 0.5;
+               nx = dx / d;
+               ny = dy / d;
+               p.vx -= nx * push;
+               p.vy -= ny * push;
+               b.vx += nx * push;
+               b.vy += ny * push;
+            }
+         }
+      }
+
+      function draw() {
+         ctx.clearRect(0, 0, width, height);
+
+         for (var i = 0; i < particles.length; i++) {
+            var a = particles[i];
+            for (var j = i + 1; j < particles.length; j++) {
+               var b = particles[j];
+               var dx = a.x - b.x;
+               var dy = a.y - b.y;
+               var d2 = dx * dx + dy * dy;
+               if (d2 > LINK_DISTANCE * LINK_DISTANCE) continue;
+               var d = Math.sqrt(d2);
+               var alpha = (1 - d / LINK_DISTANCE) * linkAlpha;
+               ctx.strokeStyle = 'rgba(' + lineColor + ',' + alpha.toFixed(3) + ')';
+               ctx.lineWidth = 1;
+               ctx.beginPath();
+               ctx.moveTo(a.x, a.y);
+               ctx.lineTo(b.x, b.y);
+               ctx.stroke();
+            }
+         }
+
+         if (mouse.active) {
+            for (var m = 0; m < particles.length; m++) {
+               var p = particles[m];
+               var mx = mouse.x - p.x;
+               var my = mouse.y - p.y;
+               var md = Math.sqrt(mx * mx + my * my);
+               if (md > MOUSE_RADIUS) continue;
+               var ma = (1 - md / MOUSE_RADIUS) * linkAlpha * 2.2;
+               ctx.strokeStyle = 'rgba(' + lineColor + ',' + ma.toFixed(3) + ')';
+               ctx.lineWidth = 1;
+               ctx.beginPath();
+               ctx.moveTo(p.x, p.y);
+               ctx.lineTo(mouse.x, mouse.y);
+               ctx.stroke();
+            }
+
+            var grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_RADIUS);
+            grad.addColorStop(0, 'rgba(' + lineColor + ',' + (linkAlpha * 0.45).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(' + lineColor + ',0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(mouse.x, mouse.y, MOUSE_RADIUS, 0, Math.PI * 2);
+            ctx.fill();
+         }
+
+         for (var k = 0; k < particles.length; k++) {
+            var q = particles[k];
+            ctx.fillStyle = 'rgba(' + lineColor + ',' + dotAlpha + ')';
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+            ctx.fill();
+         }
+      }
+
+      function frame() {
+         update();
+         draw();
+         rafId = window.requestAnimationFrame(frame);
+      }
+
+      function start() {
+         if (rafId === null) rafId = window.requestAnimationFrame(frame);
+      }
+
+      function stop() {
+         if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+         }
+      }
+
+      window.addEventListener('resize', function () {
+         window.clearTimeout(resizeTimer);
+         resizeTimer = window.setTimeout(resize, 150);
+      });
+
+      window.addEventListener('mousemove', function (e) {
+         mouse.x = e.clientX;
+         mouse.y = e.clientY;
+         mouse.active = true;
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', function () {
+         mouse.active = false;
+      });
+
+      window.addEventListener('blur', function () {
+         mouse.active = false;
+      });
+
+      document.addEventListener('touchmove', function (e) {
+         if (!e.touches || !e.touches.length) return;
+         mouse.x = e.touches[0].clientX;
+         mouse.y = e.touches[0].clientY;
+         mouse.active = true;
+      }, { passive: true });
+
+      document.addEventListener('touchend', function () {
+         mouse.active = false;
+      });
+
+      document.addEventListener('visibilitychange', function () {
+         if (document.hidden) {
+            stop();
+         } else {
+            start();
+         }
+      });
+
+      try {
+         var mq = window.matchMedia('(prefers-color-scheme: dark)');
+         if (mq.addEventListener) {
+            mq.addEventListener('change', readTheme);
+         } else if (mq.addListener) {
+            mq.addListener(readTheme);
+         }
+      } catch (err) {
+         // ignore browsers without matchMedia support
+      }
+
+      readTheme();
+      resize();
+
+      var reduceMotion = false;
+      try {
+         reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (err2) {
+         reduceMotion = false;
+      }
+
+      if (reduceMotion) {
+         draw();
+      } else {
+         start();
+      }
+   })();</script><script>(function() {
+			var originalTitle = document.title;
+			var timeout;
+			document.addEventListener("visibilitychange", function() {
+				if (document.hidden) {
+					document.title = "👀 We miss you! Come back!";
+				} else {
+					clearTimeout(timeout);
+					document.title = "🎉 Welcome back!";
+							setTimeout(function() {
+								document.title = originalTitle;
+							}, 2000);
+				}
+			});
+		})();</script><script src="https://ckb2008.github.io/media/plugins/pagePrefetching/quicklink.umd.js"></script><script>window.addEventListener('load', () => {
+					quicklink.listen({
+						prerender: false,
+						el: document.querySelector('body'),
+						delay: 0,
+						limit: Infinity,
+						throttle: Infinity,
+						timeout: 2000
+					});
+				});</script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-line-numbers.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/clipboard.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-copy-to-clipboard.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-inline-color.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-autolinker.min.js"></script></body></html>

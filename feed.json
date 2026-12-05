@@ -43,6 +43,22 @@
             "date_modified": "2026-11-23T00:10:32+08:00"
         },
         {
+            "id": "https://ckb2008.github.io/codeforces-round-1135-div-2/",
+            "url": "https://ckb2008.github.io/codeforces-round-1135-div-2/",
+            "title": "CF 1135 (Div. 2) A-C",
+            "summary": "A 给定 n，构造一个长度为 n 的排列（记第 i 项为 $p_i$），使得每一个 $i * p_i$ 是合数。&hellip;",
+            "content_html": "<h2 id=\"a\">A</h2>\n<p>给定 n，构造一个长度为 n 的排列（记第 i 项为 $p_i$），使得每一个 $i * p_i$ 是合数。</p><p>试了一下，发现 $n \\leq 3$ 是不可能构造出来的，输出 <code>-1</code></p><p>对于 $n \\geq 4$ 来说，$i \\geq 5$ 的部分令 $p_i = i$ 即可，考虑前四个怎么安排。容易发现 $(4, 2, 3, 1)$ 是满足要求的，特判然后输出即可。</p><h2 id=\"b\">B</h2>\n<p>记一个字符串 s 的多样性为：修改至多一次，把 s 中的一段连续段赋值为 0 或者 1 所能够得到的不同结果数。</p><p>现在给定一个长度为 n 的字符串 s，可以至多修改 k 次，求 s 能够达到的最大的多样性。</p><p>首先需要观察到，s 的多样性只和 s 中 0 和 1 的个数有关系。设 s 中有 x 个 1，则 0 有 n - x 个。当我们修改 $[l, r]$ 的时候，会发现 $[l, r]$里面影响多样性的数只有不等于 x 的数。这提示我们，如果当前选择的 x 为 1，那么所有等于 1 的位置都不用考虑，我们只需要考虑 0 即可。同理，x 为 0 的时候只要考虑 1 即可。</p><p>这时我们计算多样性：设 $r -  l = k$，那么，答案就是 $\\sum_{k = 0}^x x - k = \\sum_{k = 0}^x k = \\frac{x(x + 1)}{2}$。所以 s 的多样性的计算公式为：$\\frac {x(x + 1)} 2 + \\frac {(n - x)(n - x + 1)} 2 + 1$。注意，最后还要加上 1，因为可以不做任何修改，即原串。</p><p>那么题目让我们最大化多样性，我们只要看是让 0 多 k 个还是 1 多 k 个即可，答案取个最大值。</p><pre><code class=\"language-cpp\">constexpr int N = 2e5 + 7;\n\nint n, k, a[N];\nchar s[N];\n\nvoid solve() {\n    scanf(&quot;%lld %lld\\n&quot;, &amp;n, &amp;k);\n    scanf(&quot;%s&quot;, s + 1);\n    \n    int c = 0;\n    for (int i = 1; i &lt;= n; ++i) c += (s[i] - &#39;0&#39;);\n\n    int k1 = max(0ll, c - k);\n    int k2 = max(0ll, n - c - k);\n    auto f = [](int x) { return x * (x + 1) / 2; };\n    int ans = 1 + max({f(k1) + f(n - k1), f(k2) + f(n - k2), f(c) + f(n - c)});\n    \n    print(ans), putc(&#39;\\n&#39;);\n}\n</code></pre>\n<h2 id=\"c\">C</h2>\n<p>给定一个长度为 n 的序列，每次可以选择唯一的最大值 x，将他赋为 $[1, x - 1]$ 中的任意数。求经过操作后能够得到的不同的序列数。</p><p>显然我们可以先把原序列由大到小排序。设当前枚举到的值为 v，位置为 i。如果 v 与 i + 1 位上面的值相等，那么不满足题目条件，退出枚举；否则，如果我们能够操作 v，那么在 v 之前一定有 i - 1 个数被操作为小于 v 的值的，所以答案累加 $(v - 1)^i$。</p><p>补充一个点：可以证明，所有被操作的数一定是降序序列的一个前缀。</p><pre><code class=\"language-cpp\">constexpr int N = 2e5 + 7;\nconstexpr int mod = 1e9 + 7;\n\nll qpow(ll a, ll b) {\n    ll res = 1;\n    for (; b; b &gt;&gt;= 1) {\n        if (b &amp; 1) res = res * a % mod;\n        a = a * a % mod;\n    }\n    return res;\n}\n\nint n, a[N];\n\nvoid solve() {\n    read(n);\n    for (int i = 1; i &lt;= n; ++i) read(a[i]);\n\n    sort(a + 1, a + n + 1, [&amp;](int x, int y) { return x &gt; y; });\n\n    // ll ans = 1;\n    for (int i = 1; i &lt;= n; ++i) {\n        if (a[i] == a[i + 1] &amp;&amp; i &lt; n) break;\n        ans = (ans + qpow(a[i] - 1, i)) % mod;\n    }\n\n    print(ans), putc(&#39;\\n&#39;);\n}\n</code></pre>\n",
+            "image": "https://ckb2008.github.io/media/posts/6/codeforces-logo.webp",
+            "author": {
+                "name": "ckbYuina"
+            },
+            "tags": [
+                   "Codeforces"
+            ],
+            "date_published": "2026-11-16T23:04:56+08:00",
+            "date_modified": "2026-12-05T15:55:20+08:00"
+        },
+        {
             "id": "https://ckb2008.github.io/cf-1131-div3-a-e/",
             "url": "https://ckb2008.github.io/cf-1131-div3-a-e/",
             "title": "CF 1131 (Div.3) A-E",
