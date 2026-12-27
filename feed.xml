@@ -3,7 +3,7 @@
     <title>芋艿酱的小窝</title>
     <link href="https://ckb2008.github.io/feed.xml" rel="self" />
     <link href="https://ckb2008.github.io" />
-    <updated>2026-12-27T15:03:49+08:00</updated>
+    <updated>2026-12-27T15:06:43+08:00</updated>
     <author>
         <name>ckbYuina</name>
     </author>
@@ -26,7 +26,7 @@
         <content type="html">
             <![CDATA[
                 <p>快期末周了，稍微复习一下理论课的一些难点。</p><h2 id="指针与动态分配空间">指针与动态分配空间</h2>
-<p>一个指向地址的变量，加减表示移动。<strong>指针本身也是一个变量，也占一块内存、也有自己的地址</strong></p><h4 id="-常见操作">​ 常见操作</h4>
+<p>一个指向地址的变量，加减表示移动。<strong>指针本身也是一个变量，也占一块内存、也有自己的地址</strong></p><h3 id="-常见操作">​ 常见操作</h3>
 <pre><code class="language-cpp">int x = 10;
 
 int *p = &amp;x; // 定义中的 * 号只代表类型
