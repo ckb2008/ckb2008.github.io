@@ -1,0 +1,1016 @@
+<!DOCTYPE html><html lang="en-gb"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>指针、类与对象复习笔记 - 芋艿酱的小窝</title><meta name="description" content="快期末周了，稍微复习一下理论课的一些难点。 一个指向地址的变量，加减表示移动。指针本身也是一个变量，也占一块内存、也有自己的地址 int x &#x3D; 10; int *p &#x3D; &amp;amp;x; // 定义中的&amp;hellip;"><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="stylesheet" href="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-black.css"><link rel="stylesheet" href="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-inline-color.css"><link rel="canonical" href="https://ckb2008.github.io/zhi-zhenlei-yu-dui-xiang-fu-xi-bi-ji/"><link rel="alternate" type="application/atom+xml" href="https://ckb2008.github.io/feed.xml" title="芋艿酱的小窝 - RSS"><link rel="alternate" type="application/json" href="https://ckb2008.github.io/feed.json" title="芋艿酱的小窝 - JSON"><link rel="shortcut icon" href="https://ckb2008.github.io/media/website/favicon.ico" type="image/x-icon"><link rel="stylesheet" href="https://ckb2008.github.io/assets/css/style.css?v&#x3D;3cb9f7c833041bf6cb1875fa5d982758"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://ckb2008.github.io/zhi-zhenlei-yu-dui-xiang-fu-xi-bi-ji/"},"headline":"指针、类与对象复习笔记","datePublished":"2026-12-25T23:45+08:00","dateModified":"2026-12-27T15:03+08:00","image":{"@type":"ImageObject","url":"https://ckb2008.github.io/media/website/avatar.png","height":174,"width":174},"description":"快期末周了，稍微复习一下理论课的一些难点。 一个指向地址的变量，加减表示移动。指针本身也是一个变量，也占一块内存、也有自己的地址 int x = 10; int *p = &amp;x; // 定义中的&hellip;","author":{"@type":"Person","name":"ckbYuina","url":"https://ckb2008.github.io/authors/ckbyuina/"},"publisher":{"@type":"Organization","name":"ckbYuina","logo":{"@type":"ImageObject","url":"https://ckb2008.github.io/media/website/avatar.png","height":174,"width":174}}}</script><noscript><style>img[loading] {
+                    opacity: 1;
+                }</style></noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"><script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script><script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script><script>document.addEventListener("DOMContentLoaded", function() {
+    if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "\\[", right: "\\]", display: true},
+                {left: "\\(", right: "\\)", display: false},
+                {left: "$", right: "$", display: false}
+            ],
+            throwOnError: false,
+            strict: "ignore",
+            ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+    }
+});</script></head><body class="post-template"><div class="container"><div class="left-bar"><div class="left-bar__inner"><header class="header"><a class="logo" href="https://ckb2008.github.io/"><img src="https://ckb2008.github.io/media/website/avatar.png" alt="芋艿酱的小窝" width="174" height="174"></a><nav class="navbar"><button class="navbar__toggle" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><span class="navbar__toggle__box"><span class="navbar__toggle__inner">Menu</span></span></button><ul class="navbar__menu"><li><a href="https://ckb2008.github.io/tags/" target="_blank" rel="/tags/" aria-label="Tags"><span>Tags</span></a></li></ul></nav><a class="logo logo--atbottom" href="https://ckb2008.github.io/">芋艿酱的小窝</a></header></div></div><main class="main post"><article class="content"><div class="main__inner"><div class="content__meta"><div class="content__author"><div><a href="https://ckb2008.github.io/authors/ckbyuina/" class="content__author__name">ckbYuina</a><p>An ACMer from DHU</p><span class="reading-time" aria-label="10 min read">10 min read</span></div></div><div class="content__date"><time datetime="2026-12-25T23:45">Dec 25, 2026</time></div></div><header class="content__header"><h1 class="content__title">指针、类与对象复习笔记</h1></header><div class="content__entry"><p>快期末周了，稍微复习一下理论课的一些难点。</p><h2 id="指针与动态分配空间">指针与动态分配空间</h2><p>一个指向地址的变量，加减表示移动。<strong>指针本身也是一个变量，也占一块内存、也有自己的地址</strong></p><h4 id="-常见操作">​ 常见操作</h4><pre><code class="language-cpp">int x = 10;
+
+int *p = &amp;x; // 定义中的 * 号只代表类型
+// &amp;x 表示取变量 x 对应的地址
+int *p; // 指针创建时不分配空间
+p = &amp;x; // 两种写法等价
+
+*p = 10; // &amp; 解引用操作 和 x = 10; 等价 可以实现间接修改
+// &amp; 和 * 是互逆操作 *&amp;x == x, &amp;*p == p
+
+int a[100007];
+p = a;
+++p; // 此时 p 指向 a[1]
+++(*p) // 通过指针 p 让 a[1] 自增
+</code></pre><h3 id="两种特殊的指针">两种特殊的指针</h3><pre><code class="language-cpp">int *p = nullptr; // 空指针 表示不指向任何地址
+
+//... code
+int *p = new int(5);
+return 0; // 此时指针 p 成为野指针即分配空间后未被释放的指针 可能会导致内存泄露
+</code></pre><h3 id="指向指针的指针">指向指针的指针</h3><pre><code class="language-cpp">int x = 114514;
+int* p = &amp;x;    // p 存 x 的地址
+int** pp = &amp;p;   // pp 存 p 的地址
+</code></pre><p>可用于修改指针</p><pre><code class="language-cpp">void allo(int* p) {
+    p = new int(114514);
+}
+// 运行 allo(q) 只会修改 q 的副本 p 并不会作用于 q 本身
+// 相当于指针的值传递
+
+void allo(int** out) {
+    *out = new int(114514);
+}
+
+// 相当于指针的引用传递
+
+// main:
+int *q = nullptr;
+allo(&amp;q); // 传入指针 q 的地址 int**
+printf(&quot;*q = %d\n&quot;, *q);
+delete q;
+
+// output:
+114514
+</code></pre><h3 id="常量指针与指向常量的指针">常量指针与指向常量的指针</h3><p>区分方法：从右向左读，const 修饰左边的类型</p><pre><code class="language-cpp">int x = 1, y = 2;
+const int* p = &amp;x;
+p = &amp;y; // 可以 指针本身没有被 const 修饰 可以修改
+*p = 10; // CE 指向变量为 const 无法修改
+
+int* const q = &amp;x;
+q = &amp;y; // CE q 被 const 修饰 地址不能改
+*q = 10; // 地址是常量不能变 但是指向的值可以变
+
+int* const p;
+const int* p; // 两种写法等价
+</code></pre><pre><code class="language-cpp">// 链表头插
+
+struct Node {
+    int v;
+    Node* next;
+    Node(int x) : v(x), next(nullptr) {}
+};
+
+void push_front(Node** head, int v) {
+    Node* n = new Node(v);
+    n-&gt;next = *head;       
+    *head = n;
+}
+ 
+void print(Node* head) {
+    for (Node* p = head; p; p = p-&gt;next)
+        printf(&quot;%d -&gt; &quot;, p-&gt;v);
+    printf(&quot;NULL\n&quot;);
+}
+</code></pre><p>值得一提的是，C++对此有一个专门的语法糖，叫做指针的引用</p><pre><code class="language-cpp">void alloR(int*&amp; out) {
+    out = new int(7); // 相当于在 main 函数里 q = new int(7);
+}
+
+// main:
+int *q = nullptr;
+alloR(q);
+printf(&quot;*q = %d\n&quot;, *q);
+delete q;
+
+// output:
+7
+</code></pre><h2 id="类">类</h2><h3 id="基础操作">基础操作</h3><pre><code class="language-cpp">class A {
+private: // 私有属性成员 只有本类可以访问
+
+protected: // 保护属性成员 本类和派生类可以访问
+  
+public: // 公有属性成员 外部可以任意访问
+
+// 不加访问控制符的定义默认修饰为 private
+    int val; // 甚至可以 int val = 0;
+      B $b; // 组合类
+      A() {} // 无参构造函数
+    A(int v) : val(v) {} // 使用参数列表进行初始化
+  
+    int func(int a, int b) { // 类内定义
+        return a + b;
+    }
+    int func(int a, int b) const {
+        // 常成员函数 只能调用常成员变量
+        // 如果 const A $a; 那么 $a 只能调用常成员 
+        return a + b; 
+    }
+      int Func(int, int); // 类内声明
+    bool operator&lt;(A r) {
+        // 小于号要满足严格偏序 即不存在 a &gt; b 和 b &gt; a 同时为真的情况
+        // 成员函数实现隐含左操作数为 this 即自指指针
+        return val &lt; r.val;
+    }
+    // 可以重载的运算符有 + - * / [] () -&gt; &lt;&lt; &gt;&gt; 等
+};
+
+int A::Func(int a, int b) { // 类外定义
+    return a + b;
+}
+
+bool operator&gt;(A a1, A a2) {
+    return a1.val &gt; a2.val;
+}
+</code></pre><h3 id="静态成员">静态成员</h3><p>可以通过将成员修饰为 static 使其变为类的静态成员，从而达到让多个对象共享数据的目的。以下是需要注意的点：</p><ul><li>静态成员变量<strong>只能在类内声明，类外初始化</strong>。推荐使用 <code>className::value</code> 的形式访问以避免混淆</li><li>静态成员函数只能访问类的静态成员，<strong>不允许使用 this 指针</strong></li></ul><pre><code class="language-cpp">class A {
+public:
+    static int cnt;
+    A() { ++cnt; }
+    static int setter() { // 类内调用 不需要加 className::
+        cnt = 0;
+    }
+}
+
+int A::cnt = 0;
+</code></pre><h3 id="友元">友元</h3><p>被声明的函数/类能够访问相应类的所有成员，其具有以下性质：</p><ul><li>不是类的成员，通常将对象作为友元函数的参数</li><li><strong>可访问性不受修饰符的影响</strong></li><li>如果 A 要成为 B 的友元，必须在 B 中显式声明</li><li><strong>非对称性</strong>，A 是 B 的友元并不意味着 B 是 A 的友元</li><li><strong>非传递性</strong>，类似封君封臣制度，“我的附庸的附庸不是我的附庸”。</li></ul><pre><code class="language-cpp">class B; // 前向声明
+class A {
+private:
+    int val = 1;
+    friend void print(A&amp; a) { // 全局友元函数
+        cout &lt;&lt; a.val;
+    }
+    friend void Print(A&amp; a); // 类内声明
+
+public:
+    void print(B b); // 需要访问 B 的成员 因此放在 B 的定义之后定义
+};
+
+class B {
+    friend class A; // 允许 A 类的所有成员函数访问 B 类的所有成员
+public:
+    friend void A::print(B b);
+};
+
+void Print(A&amp; a) { // 类外定义
+    cout &lt;&lt; a.val;
+};
+
+void A::print(B b) {
+    cout &lt;&lt; b.val;
+};
+
+// main:
+A a;
+B b;
+print(a);
+Print(a);
+a.print(b);
+
+// output:
+112
+</code></pre><p>示例中，尽管友元函数不受访问修饰符的限制，但是受到其定义处的访问修饰的限制。也就是说，如果去掉第 10 行的 public，将会 CE，因为无法在类外调用 private 属性的函数，尽管它在类 B 中被声明为友元函数。</p><p>需要注意的是，满足一下所有条件的一些运算符的重载，必须使用友元 ：</p><ul><li>该运算符必须写成全局函数</li><li>它需要访问类的私有函数</li></ul><pre><code class="language-cpp">template&lt;typename T, double eps = 1e-6&gt; // 复数模板类
+class comp { 
+    T x, y;
+    friend std::istream&amp; operator&gt;&gt;(std::istream &amp;is, const comp &amp;c);
+    friend std::ostream&amp; operator&lt;&lt;(std::ostream &amp;os, const comp &amp;c);
+};
+
+std::istream&amp; operator&gt;&gt;(std::istream &amp;is, const comp &amp;c) {
+    return is &gt;&gt; c.x &gt;&gt; c.y;
+}
+
+std::ostream&amp; operator&lt;&lt;(std::ostream &amp;os, const comp &amp;c) {
+    if (abs(c.x) &lt; eps &amp;&amp; abs(c.y) &lt; eps) {
+        return os &lt;&lt; 0;
+    }
+    if (abs(c.x) &gt; eps) {
+        os &lt;&lt; c.x;
+        if (abs(c.y) &gt; eps) {
+            if (c.y &gt; 0) os &lt;&lt; &quot;+&quot;;
+            os &lt;&lt; c.y &lt;&lt; &quot;i&quot;;
+        }
+    } else {
+        os &lt;&lt; c.y &lt;&lt; &quot;i&quot;;
+    }
+    return os;
+}
+</code></pre><h3 id="构造与析构函数">构造与析构函数</h3><ul><li>任何对象在创建时都必须调用构造函数</li><li>如果构造函数可以接受一个参数，则可以用来进行类型转换</li><li>析构函数没有参数和返回值</li><li>析构函数不能显式调用</li><li>顺序问题：先创建全局对象，再创建局部对象。全局对象以及局部对象各自按变量声明的顺序创建。<strong>析构函数的执行顺序与构造顺序相反</strong>（程序运行在栈空间上，先进后出）。</li></ul><p>s’s’s’ssssssssssssss</p><pre><code class="language-cpp">class A {
+    int x, int y, int z;
+    A() : x(0), y(0), z(0) {} // 构造函数 参数列表式初始化
+    ~A() {} // 析构函数
+};s
+</code></pre><h3 id="一些特殊的运算符重载">一些特殊的运算符重载</h3><h4 id="双面运算符">双面运算符</h4><p>即同时支持一元运算和二元运算的运算符，有：<code>-</code>、<code>+</code>、<code>&amp;</code>、<code>*</code></p><h4 id="new-和-delete">new 和 delete</h4><p>可以重载以用于手动管理内存，这里有个示例</p><pre><code class="language-cpp">#include &lt;cstdio&gt;
+#include &lt;new&gt;
+ 
+class Node {
+public:
+    int v;
+    Node* next;
+    Node(int x) : v(x), next(nullptr) {}
+ 
+    void* operator new(std::size_t); // 成员形式：只管本类
+    void  operator delete(void* p);
+};
+ 
+namespace { // 匿名命名空间：仅本文件可见
+    const int POOL_N = 8;
+    alignas(Node) char poolMem[POOL_N * sizeof(Node)];  // 原始内存池
+    Node* freeList[POOL_N];                // 空闲块地址栈
+    int   freeCount = 0;
+    bool  built = false;
+ 
+    void buildPool() { // 把池子切成块，登记进空闲栈
+        for (int i = 0; i &lt; POOL_N; ++i)
+            freeList[i] = reinterpret_cast&lt;Node*&gt;(poolMem + i * sizeof(Node));
+        freeCount = POOL_N;
+        built = true;
+    }
+}
+ 
+void* Node::operator new(std::size_t) {
+    if (!built) buildPool(); // 首次分配时初始化池
+    if (freeCount == 0) throw std::bad_alloc(); // 池满：抛异常（也可改为回退全局 new）
+    return freeList[--freeCount]; // 弹栈 = 分配
+}
+ 
+void Node::operator delete(void* pv) {
+    freeList[freeCount++] = static_cast&lt;Node*&gt;(pv);   // 压栈 = 回收
+}
+ 
+int main() {
+    Node* a = new Node(1);
+    Node* b = new Node(2);
+    Node* c = new Node(3);
+    printf(&quot;a = %p\nb = %p\nc = %p\n&quot;, (void*)a, (void*)b, (void*)c);
+    printf(&quot;每块 %d 字节，池中共 %d 块，三块相邻（栈式发放）\n&quot;, (int)sizeof(Node), POOL_N);
+ 
+    delete b; // b 的块压回空闲栈顶
+    Node* d = new Node(4); // 立刻弹出栈顶 = 刚还的那块
+    printf(&quot;delete b 后立即 new：d 与 b 同一块？%s\n&quot;, d == b ? &quot;是&quot; : &quot;否&quot;);
+ 
+    delete a; delete c; delete d;
+    return 0;
+}
+
+// output:
+a = 00D2F5E0
+b = 00D2F5D0
+c = 00D2F5C0
+每块 16 字节，池中共 8 块，三块相邻（栈式发放）
+delete b 后立即 new：d 与 b 同一块？是
+</code></pre><h4 id="括号操作符">括号操作符</h4><p>可以实现对象的函数式调用</p><pre><code class="language-cpp">class Point {
+private:
+    int x, int y;
+public:
+    Point(int x, int y) : x(x), y(y) {}
+    Point operator()(int a, int b) {
+        return Point(x - a, y - b);
+    }
+};
+
+ostream&amp; operator&lt;&lt;(ostream &amp;os, Point p) {
+    return os &lt;&lt; &quot;(&quot; &lt;&lt; p.x &lt;&lt; &quot;,&quot; &lt;&lt; p.y &lt;&lt; &quot;)&quot;;
+}
+
+// main:
+Point p1(3, 4);
+cout &lt;&lt; p1(4, 5);
+
+// output:
+(-1,-1)
+</code></pre><h4 id="逗号操作符">逗号操作符</h4><p>可以实现“链式追加”</p><pre><code class="language-cpp">class vec {
+    vector&lt;int&gt; data;
+public:
+    vector&amp; operator,(int x) {
+        data.push_back(x);
+        return *this;
+    }
+
+    void print() {
+        for (auto val : data) cout &lt;&lt; val &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; &quot;\n&quot;;
+    }
+};
+
+// main
+vec v;
+(v, 1, 2, 3, 4);
+v.print();
+
+// output:
+1 2 3 4
+</code></pre><h4 id="类成员访问操作符">类成员访问操作符</h4><p>运算符 -&gt; 通常与指针引用运算符 * 结合使用，用于实现”智能指针”的功能。这些指针是行为与正常指针相似的对象，唯一不同的是，当您通过指针访问对象时，它们会执行其他的任务。比如，当指针销毁时，或者当指针指向另一个对象时，会自动删除对象。</p><p>从菜鸟教程上面找的智能指针实例：</p><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+ 
+// 假设一个实际的类
+class Obj {
+   static int i, j;
+public:
+   void f() const { cout &lt;&lt; i++ &lt;&lt; endl; }
+   void g() const { cout &lt;&lt; j++ &lt;&lt; endl; }
+};
+ 
+// 静态成员定义
+int Obj::i = 10;
+int Obj::j = 12;
+ 
+// 为上面的类实现一个容器
+class ObjContainer {
+   vector&lt;Obj*&gt; a;
+public:
+   void add(Obj* obj)
+   { 
+      a.push_back(obj);  // 调用向量的标准方法
+   }
+   friend class SmartPointer;
+};
+ 
+// 实现智能指针，用于访问类 Obj 的成员
+class SmartPointer {
+   ObjContainer oc;
+   int index;
+public:
+   SmartPointer(ObjContainer&amp; objc)
+   { 
+       oc = objc;
+       index = 0;
+   }
+   // 返回值表示列表结束
+   bool operator++() // 前缀版本
+   { 
+     if(index &gt;= oc.a.size() - 1) return false;
+     if(oc.a[++index] == 0) return false;
+     return true;
+   }
+   bool operator++(int) // 后缀版本
+   { 
+      return operator++();
+   }
+   // 重载运算符 -&gt;
+   Obj* operator-&gt;() const 
+   {
+     if(!oc.a[index])
+     {
+        cout &lt;&lt; &quot;Zero value&quot;;
+        return (Obj*)0;
+     }
+     return oc.a[index];
+   }
+};
+ 
+int main() {
+   const int sz = 10;
+   Obj o[sz];
+   ObjContainer oc;
+   for(int i = 0; i &lt; sz; i++)
+   {
+       oc.add(&amp;o[i]);
+   }
+   SmartPointer sp(oc); // 创建一个迭代器
+   do {
+      sp-&gt;f(); // 智能指针调用
+      sp-&gt;g();
+   } while(sp++);
+   return 0;
+}
+
+// output:
+10
+12
+11
+13
+12
+14
+13
+15
+14
+16
+15
+17
+16
+18
+17
+19
+18
+20
+19
+21
+</code></pre><h3 id="拷贝构造函数">拷贝构造函数</h3><p>不会被继承，但是会被派生类的拷贝构造函数显式调用</p><h4 id="基础操作-1">基础操作</h4><pre><code class="language-cpp">class A {
+public:
+    A(const A&amp; a, int mode = 0); // 额外参数必须有默认值
+};
+
+const A a;
+A b(a);
+</code></pre><p>如果类中没有显式声明拷贝函数，编译器会生成一个<strong>隐式拷贝函数，执行逐个成员拷贝</strong>。</p><p>拷贝构造函数会在这些时候调用：</p><ul><li>直接/拷贝初始化</li><li>按值传参</li><li>容器插入元素</li><li>抛出异常时复制异常对象</li></ul><h4 id="浅拷贝">浅拷贝</h4><p>编译器生成的隐式拷贝构造函数只负责“逐成员复制”。如果成员是原始指针，它复制的是<strong>指针地址</strong>，而不是指针指向的动态内存中的内容，这就是<strong>浅拷贝</strong>。</p><p>例如，下面的代码会导致 UB</p><pre><code class="language-cpp">class A {
+private:
+    int *data;
+public:
+    explicit A(int val) : data(new int(value)) {}
+    ~A() { delete data; }
+};
+
+int main() {
+    A a(10);
+    A b = a;
+    return 0; // b 析构时已经执行 delete data; a 析构时会再执行一次 delete data; 造成 UB
+}
+</code></pre><h4 id="深拷贝">深拷贝</h4><p>为了解决浅拷贝的问题，需要手写拷贝构造函数，实现深拷贝。同时还要考虑拷贝赋值运算符与析构函数</p><pre><code class="language-cpp">#include &lt;cstdio&gt;
+
+class Buffer {
+private:
+    int size;
+    int* data;
+
+public:
+    explicit Buffer(int n)
+        : size(n &gt; 0 ? n : 0),
+          data(new int[size]()) {}
+
+    Buffer(const Buffer&amp; other)
+        : size(other.size),
+          data(new int[other.size]()) { // 深拷贝
+        for (int i = 0; i &lt; size; ++i) {
+            data[i] = other.data[i];
+        }
+    }
+
+    Buffer&amp; operator=(const Buffer&amp; other) { // 拷贝赋值运算符
+        if (this == &amp;other) {
+            return *this;
+        }
+
+        int* newData = new int[other.size]();
+        for (int i = 0; i &lt; other.size; ++i) {
+            newData[i] = other.data[i];
+        }
+
+        delete[] data;
+        data = newData;
+        size = other.size;
+        return *this;
+    }
+
+    ~Buffer() {
+        delete[] data;
+    }
+
+    int getSize() const {
+        return size;
+    }
+
+    int get(int index) const {
+        return data[index];
+    }
+
+    void set(int index, int value) {
+        data[index] = value;
+    }
+};
+
+int main(void) {
+    int n;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) {
+        return 0;
+    }
+
+    Buffer a(n);
+    for (int i = 0; i &lt; n; ++i) {
+        int x;
+        scanf(&quot;%d&quot;, &amp;x);
+        a.set(i, x);
+    }
+
+    Buffer b(a);       // 深拷贝构造
+    Buffer c(n);
+    c = a;             // 深拷贝赋值
+
+    if (n &gt; 0) {
+        b.set(0, 99);
+    }
+    if (n &gt; 1) {
+        c.set(1, 88);
+    }
+
+    printf(&quot;a:&quot;);
+    for (int i = 0; i &lt; n; ++i) {
+        printf(&quot; %d&quot;, a.get(i));
+    }
+    printf(&quot;\nb:&quot;);
+    for (int i = 0; i &lt; n; ++i) {
+        printf(&quot; %d&quot;, b.get(i));
+    }
+    printf(&quot;\nc:&quot;);
+    for (int i = 0; i &lt; n; ++i) {
+        printf(&quot; %d&quot;, c.get(i));
+    }
+    printf(&quot;\n&quot;);
+
+    return 0;
+}
+</code></pre><h3 id="派生与继承">派生与继承</h3><p>一个派生类可以从一个基类继承，也可以从多个基类派生。</p><pre><code class="language-cpp">class A {};
+class B {};
+class C {};
+class D : public A, protected B, private C {}; // 不加修饰符默认为 private
+</code></pre><p>派生类从基类继承的成员的访问权限：取两种访问权限更加严格的那一种。（public &lt; protected &lt; private）</p><p><strong>派生类并不继承基类的构造函数和析构函数</strong></p><p>下面的这个示例清晰地展示了派生类构造函数的写法以及构造函数与析构函数的调用顺序</p><pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll = long long;
+
+int cnt = 0;
+class _ {
+    int val;
+public:
+    _() {
+        cout &lt;&lt; &quot;_&quot; &lt;&lt; (val = ++cnt) &lt;&lt; &quot; initialized\n&quot;;
+    }
+    ~_() {
+        cout &lt;&lt; &quot;_&quot; &lt;&lt; val &lt;&lt; &quot; destroyed\n&quot;;
+    }
+};
+
+class A {
+    int x, y;
+public:
+    A(int x, int y) : x(x), y(y) {
+        cout &lt;&lt; &quot;A initialized: &quot; &lt;&lt; x &lt;&lt; &#39; &#39; &lt;&lt; y &lt;&lt; &#39;\n&#39;;
+    }
+    ~A() {
+        cout &lt;&lt; &quot;A destroyed\n&quot;;
+    }
+    void func() {
+        cout &lt;&lt; &quot;A func\n&quot;;
+    }
+};
+
+class B {
+    int x, y, z;
+public:
+    B(int x, int y, int z) : x(x), y(y), z(z) {
+        cout &lt;&lt; &quot;B initialized: &quot; &lt;&lt; x &lt;&lt; &#39; &#39; &lt;&lt; y &lt;&lt; &#39; &#39; &lt;&lt; z &lt;&lt; &#39;\n&#39;;
+    }
+    ~B() {
+        cout &lt;&lt; &quot;B destroyed\n&quot;;
+    }
+    void fun() {
+        cout &lt;&lt; &quot;B fun\n&quot;;
+    }
+};
+
+class C: public A, public B {
+    int val;
+    _ __, ___, ____;
+public:
+    C(int v, int x1, int y1, int x2, int y2, int z) : val(v), A(x1, y1), B(x2, y2, z) {
+        cout &lt;&lt; &quot;C initialized\n&quot;;
+    }
+    ~C() {
+        cout &lt;&lt; &quot;C destroyed\n&quot;;
+    }
+    void func() {
+        cout &lt;&lt; &quot;C func\n&quot;;
+        A::func(); // 如果写 func() 默认调用 C::func() 造成无穷递归 
+        fun(); 
+    }
+};
+
+int main() {
+    C c(1, 2, 3, 4, 5, 6);
+    c.func();
+    
+    return 0;
+}
+
+// output:
+A initialized: 2 3
+B initialized: 4 5 6
+_1 initialized
+_2 initialized
+_3 initialized
+C initialized
+C func
+A func
+B fun
+C destroyed
+_3 destroyed
+_2 destroyed
+_1 destroyed
+B destroyed
+A destroyed
+</code></pre><h3 id="多态">多态</h3><p>挖坑待填</p><h4 id="多态性">多态性</h4><h4 id="虚函数">虚函数</h4><h3 id="纯虚函数">纯虚函数</h3><h3 id="抽象类">抽象类</h3></div><footer class="content__footer"><div class="content__last-updated">This article was updated on <time datetime="2026-12-27T15:03">Dec 27, 2026</time></div><div class="content__share"></div></footer></div></article><div class="content__section banner"><div class="main__inner"><link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css"><script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script><script src="https://cdn.jsdelivr.net/gh/ckb2008/ckb2008/gitalk-math.js?v=2.3.0"></script><div id="gitalk-container"></div><script>GitalkMath.init({
+  version: '0.16.9',                     // KaTeX 版本
+  cdn: 'https://cdn.jsdelivr.net/npm/katex@',  // 自定义 CDN 前缀
+  mhchem: false,                         // 是否加载 mhchem（\ce{} 化学式）
+  delimiters: [                          // 自定义分隔符
+    { left: '$$', right: '$$', display: true },
+    { left: '$',  right: '$',  display: true }
+  ],
+  katexOptions: { throwOnError: false, strict: 'ignore', macros: { '\\RR': '\\mathbb{R}' } },
+  selectors: ['.gt-comment-body', '.markdown-body', '.gt-header-preview']
+});
+GitalkMath.renderAll();   // 手动全量重扫（例如你自己动态插入了评论）
+    
+var gitalk = new Gitalk({
+    clientID: 'd927a9f993419d7b9658',
+    clientSecret: 'd02ea265a0180620ce2c10313744af84b38a238a',
+    repo: 'ckb2008.github.io',
+    owner: 'ckb2008',
+    admin:  ['ckb2008'],
+    id: location.pathname,      // Ensure uniqueness and len
+    distractionFreeMode: false  // Facebook-like distraction
+})
+gitalk.render('gitalk-container')</script></div></div></main><div class="right-bar"><div class="right-bar__inner"><div class="sidebar"><section class="box toc" id="toc-sidebar"><h3 class="box__title">文章目录</h3><nav class="toc__nav" id="toc-content"></nav></section><section class="box authors"><h3 class="box__title">Authors</h3><ul class="authors__cotainer"><li class="authors__item"><div><a href="https://ckb2008.github.io/authors/ckbyuina/" class="authors__title">ckbYuina</a> <span class="authors__meta">Post: 9</span></div></li></ul></section><section class="box tags"><h3 class="box__title">Recommended Topics</h3><ul class="tags__list"><li class="tags__item"><a href="https://ckb2008.github.io/tags/acm/" class="btn btn--gray">ACM <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/atcoder-beginer-contest/" class="btn btn--gray">Atcoder Beginer Contest <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/codeforces/" class="btn btn--gray">Codeforces <sup>(2)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/icpc/" class="btn btn--gray">ICPC <sup>(2)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/nowcoder-newbie-contest/" class="btn btn--gray">Nowcoder Newbie Contest <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/template-code/" class="btn btn--gray">Template Code <sup>(1)</sup></a></li><li class="tags__item"><a href="https://ckb2008.github.io/tags/virtural-participation/" class="btn btn--gray">Virtural Participation <sup>(1)</sup></a></li></ul></section><div class="box copyright">Powered by Publii - Open-Source CMS for Static Websites</div></div></div></div></div><script defer="defer" src="https://ckb2008.github.io/assets/js/scripts.min.js?v&#x3D;b2d91bcadbf5db401b76eb5bb3092eb7"></script><script>var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }</script><script>(function() {
+      var container = document.getElementById('toc-content');
+      if (!container) return;
+      var entry = document.querySelector('.content__entry');
+      if (!entry) return;
+
+      var headings = entry.querySelectorAll('h2, h3, h4');
+      if (headings.length === 0) {
+         container.parentNode.style.display = 'none';
+         return;
+      }
+
+      headings.forEach(function(h, i) {
+         if (!h.id) h.id = 'toc-h' + i;
+         h.classList.add('toc-heading');
+      });
+
+      var rootList = document.createElement('ul');
+      rootList.className = 'toc__list toc__list--root';
+      var currentLevel = 2;
+      var currentParent = rootList;
+
+      headings.forEach(function(h) {
+         var level = parseInt(h.tagName.charAt(1), 10);
+         var li = document.createElement('li');
+         li.className = 'toc__item toc__item--' + level;
+         var a = document.createElement('a');
+         a.href = '#' + h.id;
+         a.className = 'toc__link';
+         a.textContent = h.textContent.trim();
+         li.appendChild(a);
+
+         if (level > currentLevel) {
+            var ul = document.createElement('ul');
+            ul.className = 'toc__list';
+            ul.style.display = 'none';
+            currentParent.lastChild.appendChild(ul);
+            currentParent = ul;
+         } else if (level < currentLevel) {
+            while (currentParent !== rootList && currentParent.parentNode.parentNode.className.indexOf('toc__item--' + level) === -1) {
+               currentParent = currentParent.parentNode.parentNode;
+            }
+         }
+
+         currentParent.appendChild(li);
+         currentLevel = level;
+      });
+
+      container.appendChild(rootList);
+
+      // Toggle nested lists
+      container.querySelectorAll('ul.toc__list ul').forEach(function(ul) {
+         var parentLink = ul.parentNode.querySelector(':scope > .toc__link');
+         if (parentLink) {
+            parentLink.classList.add('toc__link--toggle');
+            parentLink.addEventListener('click', function(e) {
+               e.preventDefault();
+               var isHidden = ul.style.display === 'none';
+               ul.style.display = isHidden ? '' : 'none';
+               parentLink.classList.toggle('toc__link--expanded', isHidden);
+            });
+         }
+      });
+
+      // Smooth scroll on click
+      container.querySelectorAll('a.toc__link').forEach(function(a) {
+         a.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = document.getElementById(a.getAttribute('href').slice(1));
+            if (target) {
+               target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+               history.replaceState(null, '', a.getAttribute('href'));
+            }
+         });
+      });
+   })();</script><canvas class="particles-canvas" id="particles-canvas" aria-hidden="true"></canvas><script>(function () {
+      'use strict';
+
+      var canvas = document.getElementById('particles-canvas');
+      if (!canvas || !canvas.getContext) return;
+
+      var ctx = canvas.getContext('2d');
+      var LINK_DISTANCE = 150;
+      var MOUSE_RADIUS = 200;
+      var ATTRACT = 0.075;
+      var SWIRL = 0.35;
+      var SEPARATION = 15;
+      var MAX_SPEED = 3.2;
+      var FRICTION = 0.992;
+
+      var particles = [];
+      var width = 0;
+      var height = 0;
+      var mouse = { x: 0, y: 0, active: false };
+      var lineColor = '106, 55, 246';
+      var linkAlpha = 0.28;
+      var dotAlpha = 0.5;
+      var rafId = null;
+      var resizeTimer = null;
+
+      function readTheme() {
+         var cs = window.getComputedStyle(document.documentElement);
+         var c = cs.getPropertyValue('--particle-line-color');
+         if (c) lineColor = c.trim();
+         var la = parseFloat(cs.getPropertyValue('--particle-line-opacity'));
+         if (!isNaN(la)) linkAlpha = la;
+         var da = parseFloat(cs.getPropertyValue('--particle-dot-opacity'));
+         if (!isNaN(da)) dotAlpha = da;
+      }
+
+      function particleCount() {
+         var n = Math.round((width * height) / 26000);
+         if (n < 26) n = 26;
+         if (n > 92) n = 92;
+         if (width < 768) n = Math.round(n * 0.45);
+         return n;
+      }
+
+      function build() {
+         var n = particleCount();
+         particles = [];
+         for (var i = 0; i < n; i++) {
+            particles.push({
+               x: Math.random() * width,
+               y: Math.random() * height,
+               vx: (Math.random() - 0.5) * 0.5,
+               vy: (Math.random() - 0.5) * 0.5,
+               r: 0.8 + Math.random() * 1.6
+            });
+         }
+      }
+
+      function resize() {
+         var dpr = window.devicePixelRatio || 1;
+         if (dpr > 2) dpr = 2;
+         width = window.innerWidth;
+         height = window.innerHeight;
+         canvas.width = Math.floor(width * dpr);
+         canvas.height = Math.floor(height * dpr);
+         canvas.style.width = width + 'px';
+         canvas.style.height = height + 'px';
+         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+         build();
+      }
+
+      function update() {
+         var i, j, p, b, dx, dy, d, k, pull, ux, uy, tx, ty, sp, speed, push, nx, ny;
+
+         for (i = 0; i < particles.length; i++) {
+            p = particles[i];
+            if (mouse.active) {
+               dx = mouse.x - p.x;
+               dy = mouse.y - p.y;
+               d = Math.sqrt(dx * dx + dy * dy);
+               if (d < MOUSE_RADIUS && d > 0.5) {
+                  k = 1 - d / MOUSE_RADIUS;
+                  // 越靠近光标吸力越强
+                  pull = k * k * ATTRACT;
+                  ux = dx / d;
+                  uy = dy / d;
+                  // 旋涡在远处明显，靠近光标时收敛成直线吸附
+                  tx = ux - uy * SWIRL * k;
+                  ty = uy + ux * SWIRL * k;
+                  // 目标速度随距离衰减：远处慢慢飘过来，近处快速被吸入
+                  speed = 0.6 + 2.6 * k;
+                  p.vx += (tx * speed - p.vx) * pull;
+                  p.vy += (ty * speed - p.vy) * pull;
+               }
+            }
+            p.vx *= FRICTION;
+            p.vy *= FRICTION;
+            sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            if (sp > MAX_SPEED) {
+               p.vx = p.vx / sp * MAX_SPEED;
+               p.vy = p.vy / sp * MAX_SPEED;
+            }
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < -30) {
+               p.x = width + 30;
+            } else if (p.x > width + 30) {
+               p.x = -30;
+            }
+            if (p.y < -30) {
+               p.y = height + 30;
+            } else if (p.y > height + 30) {
+               p.y = -30;
+            }
+         }
+
+         // 粒子之间轻微互斥，避免被光标吸成一坨
+         for (i = 0; i < particles.length; i++) {
+            p = particles[i];
+            for (j = i + 1; j < particles.length; j++) {
+               b = particles[j];
+               dx = b.x - p.x;
+               dy = b.y - p.y;
+               d = Math.sqrt(dx * dx + dy * dy);
+               if (d === 0 || d > SEPARATION) {
+                  continue;
+               }
+               push = (SEPARATION - d) / SEPARATION * 0.5;
+               nx = dx / d;
+               ny = dy / d;
+               p.vx -= nx * push;
+               p.vy -= ny * push;
+               b.vx += nx * push;
+               b.vy += ny * push;
+            }
+         }
+      }
+
+      function draw() {
+         ctx.clearRect(0, 0, width, height);
+
+         for (var i = 0; i < particles.length; i++) {
+            var a = particles[i];
+            for (var j = i + 1; j < particles.length; j++) {
+               var b = particles[j];
+               var dx = a.x - b.x;
+               var dy = a.y - b.y;
+               var d2 = dx * dx + dy * dy;
+               if (d2 > LINK_DISTANCE * LINK_DISTANCE) continue;
+               var d = Math.sqrt(d2);
+               var alpha = (1 - d / LINK_DISTANCE) * linkAlpha;
+               ctx.strokeStyle = 'rgba(' + lineColor + ',' + alpha.toFixed(3) + ')';
+               ctx.lineWidth = 1;
+               ctx.beginPath();
+               ctx.moveTo(a.x, a.y);
+               ctx.lineTo(b.x, b.y);
+               ctx.stroke();
+            }
+         }
+
+         if (mouse.active) {
+            for (var m = 0; m < particles.length; m++) {
+               var p = particles[m];
+               var mx = mouse.x - p.x;
+               var my = mouse.y - p.y;
+               var md = Math.sqrt(mx * mx + my * my);
+               if (md > MOUSE_RADIUS) continue;
+               var ma = (1 - md / MOUSE_RADIUS) * linkAlpha * 2.2;
+               ctx.strokeStyle = 'rgba(' + lineColor + ',' + ma.toFixed(3) + ')';
+               ctx.lineWidth = 1;
+               ctx.beginPath();
+               ctx.moveTo(p.x, p.y);
+               ctx.lineTo(mouse.x, mouse.y);
+               ctx.stroke();
+            }
+
+            var grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_RADIUS);
+            grad.addColorStop(0, 'rgba(' + lineColor + ',' + (linkAlpha * 0.45).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(' + lineColor + ',0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(mouse.x, mouse.y, MOUSE_RADIUS, 0, Math.PI * 2);
+            ctx.fill();
+         }
+
+         for (var k = 0; k < particles.length; k++) {
+            var q = particles[k];
+            ctx.fillStyle = 'rgba(' + lineColor + ',' + dotAlpha + ')';
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+            ctx.fill();
+         }
+      }
+
+      function frame() {
+         update();
+         draw();
+         rafId = window.requestAnimationFrame(frame);
+      }
+
+      function start() {
+         if (rafId === null) rafId = window.requestAnimationFrame(frame);
+      }
+
+      function stop() {
+         if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+         }
+      }
+
+      window.addEventListener('resize', function () {
+         window.clearTimeout(resizeTimer);
+         resizeTimer = window.setTimeout(resize, 150);
+      });
+
+      window.addEventListener('mousemove', function (e) {
+         mouse.x = e.clientX;
+         mouse.y = e.clientY;
+         mouse.active = true;
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', function () {
+         mouse.active = false;
+      });
+
+      window.addEventListener('blur', function () {
+         mouse.active = false;
+      });
+
+      document.addEventListener('touchmove', function (e) {
+         if (!e.touches || !e.touches.length) return;
+         mouse.x = e.touches[0].clientX;
+         mouse.y = e.touches[0].clientY;
+         mouse.active = true;
+      }, { passive: true });
+
+      document.addEventListener('touchend', function () {
+         mouse.active = false;
+      });
+
+      document.addEventListener('visibilitychange', function () {
+         if (document.hidden) {
+            stop();
+         } else {
+            start();
+         }
+      });
+
+      try {
+         var mq = window.matchMedia('(prefers-color-scheme: dark)');
+         if (mq.addEventListener) {
+            mq.addEventListener('change', readTheme);
+         } else if (mq.addListener) {
+            mq.addListener(readTheme);
+         }
+      } catch (err) {
+         // ignore browsers without matchMedia support
+      }
+
+      readTheme();
+      resize();
+
+      var reduceMotion = false;
+      try {
+         reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (err2) {
+         reduceMotion = false;
+      }
+
+      if (reduceMotion) {
+         draw();
+      } else {
+         start();
+      }
+   })();</script><script>(function() {
+			var originalTitle = document.title;
+			var timeout;
+			document.addEventListener("visibilitychange", function() {
+				if (document.hidden) {
+					document.title = "👀 We miss you! Come back!";
+				} else {
+					clearTimeout(timeout);
+					document.title = "🎉 Welcome back!";
+							setTimeout(function() {
+								document.title = originalTitle;
+							}, 2000);
+				}
+			});
+		})();</script><script src="https://ckb2008.github.io/media/plugins/pagePrefetching/quicklink.umd.js"></script><script>window.addEventListener('load', () => {
+					quicklink.listen({
+						prerender: false,
+						el: document.querySelector('body'),
+						delay: 0,
+						limit: Infinity,
+						throttle: Infinity,
+						timeout: 2000
+					});
+				});</script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-line-numbers.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/clipboard.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-copy-to-clipboard.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-inline-color.min.js"></script><script defer="defer" src="https://ckb2008.github.io/media/plugins/syntaxHighlighter/prism-autolinker.min.js"></script></body></html>
